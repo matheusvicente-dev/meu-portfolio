@@ -19,7 +19,7 @@ export default function TerminalSimulator() {
   const [commandHistory, setCommandHistory] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const terminalEndRef = useRef<HTMLDivElement>(null);
+  const terminalContainerRef = useRef<HTMLDivElement>(null);
 
   // Initialize terminal on mount
   useEffect(() => {
@@ -46,7 +46,9 @@ export default function TerminalSimulator() {
   }, []);
 
   useEffect(() => {
-    terminalEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (terminalContainerRef.current) {
+      terminalContainerRef.current.scrollTop = terminalContainerRef.current.scrollHeight;
+    }
   }, [history]);
 
   const executeCommand = (rawCmd: string) => {
@@ -370,6 +372,7 @@ export default function TerminalSimulator() {
 
       {/* Terminal Body */}
       <div
+        ref={terminalContainerRef}
         className="p-4 sm:p-5 max-h-[340px] sm:max-h-[380px] overflow-y-auto space-y-4 font-mono select-text"
         onClick={() => inputRef.current?.focus()}
       >
@@ -385,8 +388,6 @@ export default function TerminalSimulator() {
             <div className="pl-4 border-l border-zinc-800/60 text-zinc-300">{item.output}</div>
           </div>
         ))}
-
-        <div ref={terminalEndRef} />
       </div>
 
       {/* Terminal Input Row & Quick Pills */}
