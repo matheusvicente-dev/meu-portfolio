@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowDownRight, Terminal, Sparkles, Send, Code, Database, Layers } from "lucide-react";
-import { GithubIcon } from "./Icons";
+import { GithubIcon, LinkedinIcon } from "./Icons";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 import TerminalSimulator from "./TerminalSimulator";
 
@@ -89,6 +89,16 @@ export default function HeroSection() {
               >
                 <Send className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Entrar em Contato</span>
+              </a>
+
+              <a
+                href={PERSONAL_INFO.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-zinc-900 hover:bg-blue-900/30 text-blue-400 hover:text-white border border-zinc-800 hover:border-blue-500/50 transition-all hover:scale-105"
+                title="LinkedIn"
+              >
+                <LinkedinIcon className="w-4 h-4" />
               </a>
 
               <a

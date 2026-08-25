@@ -83,10 +83,12 @@ npm start
 
 ## 👤 Autor
 
-**Matheus Vicente**
+**Matheus Vicente dos Santos Pinto**
+- 💼 LinkedIn: [matheus-vicente-dos-santos-pinto](https://www.linkedin.com/in/matheus-vicente-dos-santos-pinto/)
 - 🐙 GitHub: [@matheusvicente-dev](https://github.com/matheusvicente-dev)
 - 📧 Email: [](mailto:)
 - 🎓 Formação: Análise e Desenvolvimento de Sistemas (ADS)
+- 🏥 Atuação: Hospital Regional do Litoral Norte - ISG
 
 ---
 
