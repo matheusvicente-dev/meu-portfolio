@@ -166,12 +166,23 @@ export default function TerminalSimulator() {
       case "email":
         resultNode = (
           <div className="space-y-2 text-xs sm:text-sm font-mono">
-            <p className="text-emerald-400 font-bold">Canais de Contato:</p>
-            <ul className="space-y-1 text-zinc-300 text-xs">
+            <p className="text-emerald-400 font-bold">Canais de Contato & Redes:</p>
+            <ul className="space-y-1.5 text-zinc-300 text-xs">
               <li>
                 📧 Email:{" "}
                 <a href={`mailto:${PERSONAL_INFO.email}`} className="text-white hover:text-emerald-400 underline">
                   {PERSONAL_INFO.email}
+                </a>
+              </li>
+              <li>
+                💼 LinkedIn:{" "}
+                <a
+                  href={PERSONAL_INFO.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-400 hover:underline"
+                >
+                  in/{PERSONAL_INFO.linkedinUsername}
                 </a>
               </li>
               <li>
@@ -182,10 +193,31 @@ export default function TerminalSimulator() {
                   rel="noopener noreferrer"
                   className="text-cyan-400 hover:underline"
                 >
-                  {PERSONAL_INFO.github}
+                  github.com/{PERSONAL_INFO.githubUsername}
                 </a>
               </li>
             </ul>
+          </div>
+        );
+        break;
+
+      case "linkedin":
+        resultNode = (
+          <div className="p-3 rounded-2xl bg-blue-500/10 border border-blue-500/30 text-blue-300 space-y-2 font-mono text-xs sm:text-sm">
+            <p className="font-bold text-white flex items-center gap-1.5">
+              💼 Perfil LinkedIn Oficial:
+            </p>
+            <p className="text-zinc-300 text-xs">
+              Matheus Vicente dos Santos Pinto — {PERSONAL_INFO.education}
+            </p>
+            <a
+              href={PERSONAL_INFO.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs text-cyan-300 hover:underline"
+            >
+              → Abrir {PERSONAL_INFO.linkedin} ↗
+            </a>
           </div>
         );
         break;
@@ -294,7 +326,7 @@ export default function TerminalSimulator() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const quickPills = ["help", "skills", "projects", "sudo hire"];
+  const quickPills = ["help", "skills", "projects", "linkedin", "sudo hire"];
 
   return (
     <div className="w-full rounded-3xl overflow-hidden bg-[#090d14]/90 backdrop-blur-2xl border border-zinc-800 shadow-[0_20px_50px_rgba(0,0,0,0.7)] transition-all">

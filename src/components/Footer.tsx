@@ -37,6 +37,14 @@ export default function Footer() {
         {/* Right Actions */}
         <div className="flex items-center gap-4">
           <a
+            href={PERSONAL_INFO.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-blue-400 transition-colors"
+          >
+            LinkedIn
+          </a>
+          <a
             href={PERSONAL_INFO.github}
             target="_blank"
             rel="noopener noreferrer"

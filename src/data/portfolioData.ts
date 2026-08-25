@@ -25,16 +25,19 @@ export interface Skill {
 
 export const PERSONAL_INFO = {
   name: "Matheus Vicente",
+  fullName: "Matheus Vicente dos Santos Pinto",
   role: "Desenvolvedor Web Fullstack",
   status: "Disponível para novos projetos e oportunidades",
   email: "matheusvicenty4646@gmail.com",
   github: "https://github.com/matheusvicente-dev",
   githubUsername: "matheusvicente-dev",
-  linkedin: "https://linkedin.com/in/matheusvicente-dev", // editável
-  whatsapp: "https://wa.me/5512999999999", // editável
-  location: "Brasil",
+  linkedin: "https://www.linkedin.com/in/matheus-vicente-dos-santos-pinto/",
+  linkedinUsername: "matheus-vicente-dos-santos-pinto",
+  whatsapp: "https://wa.me/5512999999999", // personalizável
+  location: "Litoral Norte - SP, Brasil",
+  experienceContext: "Hospital Regional do Litoral Norte - ISG",
   education: "Análise e Desenvolvimento de Sistemas (ADS)",
-  bio: "Estudante de Análise e Desenvolvimento de Sistemas (ADS) apaixonado por criar experiências digitais modernas, eficientes e escaláveis. Especializando-me em JavaScript, TypeScript, React, Next.js, PHP e bancos de dados SQL.",
+  bio: "Estudante de Análise e Desenvolvimento de Sistemas (ADS) e profissional atuante no Hospital Regional do Litoral Norte - ISG. Especializando-me em JavaScript, TypeScript, React, Next.js, PHP moderno e modelagem de bancos de dados SQL.",
 };
 
 export const SKILLS_DATA: Skill[] = [
@@ -236,6 +239,7 @@ export const TERMINAL_COMMANDS_HELP = [
   { cmd: "skills", desc: "Lista as principais tecnologias e linguagens dominadas" },
   { cmd: "projects", desc: "Mostra os projetos em destaque e links de acesso" },
   { cmd: "contact", desc: "Exibe canais de contato (Email, GitHub, LinkedIn)" },
+  { cmd: "linkedin", desc: "Abre o perfil profissional oficial no LinkedIn" },
   { cmd: "clear", desc: "Limpa a tela do terminal" },
   { cmd: "sudo hire", desc: "Gera mensagem prioritária para contratação imediata 😉" },
 ];

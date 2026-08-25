@@ -12,7 +12,7 @@ import {
   Phone,
   ArrowUpRight,
 } from "lucide-react";
-import { GithubIcon } from "./Icons";
+import { GithubIcon, LinkedinIcon } from "./Icons";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 import confetti from "canvas-confetti";
 
@@ -126,6 +126,27 @@ export default function ContactSection() {
                 </a>
               </div>
             </div>
+
+            {/* LinkedIn Card */}
+            <a
+              href={PERSONAL_INFO.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-3xl bg-[#0b0f19]/80 backdrop-blur-xl border border-zinc-800/80 p-6 flex items-center justify-between hover:border-blue-500/50 hover:bg-[#0e1628] transition-all shadow-xl group"
+            >
+              <div className="flex items-center gap-3.5">
+                <div className="p-3 rounded-2xl bg-blue-500/10 border border-blue-500/30 text-blue-400 group-hover:scale-105 transition-transform">
+                  <LinkedinIcon className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-mono text-zinc-500">Conectar no LinkedIn</p>
+                  <p className="text-sm sm:text-base font-bold text-white group-hover:text-blue-300 transition-colors">
+                    in/{PERSONAL_INFO.linkedinUsername}
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight className="w-5 h-5 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
 
             {/* GitHub Card */}
             <a

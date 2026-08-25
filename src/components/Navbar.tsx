@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Terminal, Menu, X, Sparkles, Send } from "lucide-react";
-import { GithubIcon } from "./Icons";
+import { GithubIcon, LinkedinIcon } from "./Icons";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
 
@@ -90,7 +90,17 @@ export default function Navbar() {
         </ul>
 
         {/* Right CTA Actions */}
-        <div className="hidden sm:flex items-center gap-2.5">
+        <div className="hidden sm:flex items-center gap-2">
+          <a
+            href={PERSONAL_INFO.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-2 rounded-full text-zinc-400 hover:text-white bg-zinc-900/80 hover:bg-blue-900/30 border border-zinc-800 hover:border-blue-500/50 transition-all hover:scale-105"
+            title="LinkedIn de Matheus"
+          >
+            <LinkedinIcon className="w-4 h-4 text-blue-400" />
+          </a>
+
           <a
             href={PERSONAL_INFO.github}
             target="_blank"
@@ -152,20 +162,29 @@ export default function Navbar() {
 
           <div className="pt-2 border-t border-zinc-800/80 flex items-center justify-between gap-2">
             <a
+              href={PERSONAL_INFO.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-blue-400 hover:text-white hover:bg-zinc-800 transition-colors"
+            >
+              <LinkedinIcon className="w-3.5 h-3.5" />
+              LinkedIn
+            </a>
+            <a
               href={PERSONAL_INFO.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors"
+              className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors"
             >
-              <GithubIcon className="w-4 h-4" />
+              <GithubIcon className="w-3.5 h-3.5" />
               GitHub
             </a>
             <a
               href="#contato"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-2xl bg-emerald-500 text-black text-xs font-mono font-bold hover:bg-emerald-400 transition-colors"
+              className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-2xl bg-emerald-500 text-black text-xs font-mono font-bold hover:bg-emerald-400 transition-colors"
             >
-              <Send className="w-3.5 h-3.5" />
+              <Send className="w-3 h-3" />
               Contato
             </a>
           </div>

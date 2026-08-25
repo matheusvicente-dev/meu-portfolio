@@ -62,28 +62,29 @@ export default function AboutSection() {
                     MV
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-white">Matheus Vicente</h3>
-                    <p className="text-xs font-mono text-zinc-400">Desenvolvedor Web & Estudante de ADS</p>
+                    <h3 className="text-lg font-bold text-white">{PERSONAL_INFO.name}</h3>
+                    <p className="text-xs font-mono text-zinc-400">{PERSONAL_INFO.education}</p>
+                    <p className="text-[11px] font-mono text-emerald-400">Atuação: {PERSONAL_INFO.experienceContext}</p>
                   </div>
                 </div>
 
                 <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-400">
                   <MapPin className="w-3.5 h-3.5 text-rose-400" />
-                  <span>Brasil</span>
+                  <span>{PERSONAL_INFO.location}</span>
                 </div>
               </div>
 
               <div className="space-y-3 text-zinc-300 text-sm sm:text-base leading-relaxed font-sans pt-2">
                 <p>
-                  Sou estudante de <strong className="text-white">Análise e Desenvolvimento de Sistemas (ADS)</strong>, 
-                  dedicado a aprender, experimentar e criar aplicações web funcionais que entregam valor real aos usuários.
+                  Sou estudante de <strong className="text-white">Análise e Desenvolvimento de Sistemas (ADS)</strong> e atuo profissionalmente no{" "}
+                  <strong className="text-white">{PERSONAL_INFO.experienceContext}</strong>, combinando vivência prática de ambientes corporativos com o desenvolvimento de software moderno.
                 </p>
                 <p>
-                  Meu foco atual envolve o ecossistema <span className="text-cyan-400 font-mono font-semibold">JavaScript/TypeScript (React, Next.js)</span> no front-end, 
-                  aliado a linguagens robustas de back-end como <span className="text-purple-400 font-mono font-semibold">PHP</span> e manipulação estruturada de bancos de dados relacionais com <span className="text-amber-400 font-mono font-semibold">SQL (MySQL/PostgreSQL)</span>.
+                  Meu foco de especialização abrange o ecossistema <span className="text-cyan-400 font-mono font-semibold">JavaScript/TypeScript (React, Next.js)</span> no front-end, 
+                  aliado ao desenvolvimento de APIs e lógica de negócio em <span className="text-purple-400 font-mono font-semibold">PHP</span> e manipulação estruturada de bancos relacionais com <span className="text-amber-400 font-mono font-semibold">SQL (MySQL/PostgreSQL)</span>.
                 </p>
                 <p className="text-zinc-400 text-xs sm:text-sm">
-                  Acredito que a combinação de raciocínio lógico estruturado, disciplina no código e atenção à experiência do usuário são a chave para projetos duradouros.
+                  Compromisso com raciocínio lógico estruturado, padrões de projeto limpos, segurança de dados e criação de interfaces centradas na experiência do usuário.
                 </p>
               </div>
             </div>
