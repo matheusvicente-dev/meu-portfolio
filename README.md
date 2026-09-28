@@ -1,7 +1,5 @@
 # 🚀 Portfólio Profissional — Matheus Vicente
 
-> Portfólio moderno para Desenvolvedor Web Fullstack construído com **Next.js 16**, **React 19**, **Tailwind CSS v4** e **Framer Motion**, apresentando tema escuro refinado, bordas ultra arredondadas, micro-interações fluidas e um **emulador de terminal interativo**.
-
 ---
 
 ## 💻 Visual & Funcionalidades
@@ -54,33 +52,6 @@ meuportifolio/
 
 ---
 
-## 🚀 Como Executar Localmente
-
-### 1. Clonar o repositório
-```bash
-git clone https://github.com/matheusvicente-dev/meu-portfolio.git
-cd meu-portfolio
-```
-
-### 2. Instalar as dependências
-```bash
-npm install
-```
-
-### 3. Iniciar o servidor de desenvolvimento
-```bash
-npm run dev
-```
-Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
-
-### 4. Gerar build de produção
-```bash
-npm run build
-npm start
-```
-
----
-
 ## 👤 Autor
 
 **Matheus Vicente dos Santos Pinto**
@@ -88,7 +59,6 @@ npm start
 - 🐙 GitHub: [@matheusvicente-dev](https://github.com/matheusvicente-dev)
 - 📧 Email: [matheusvicenty4646@gmail.com](mailto:matheusvicenty4646@gmail.com)
 - 🎓 Formação: Análise e Desenvolvimento de Sistemas (ADS)
-- 🏥 Atuação: Hospital Regional do Litoral Norte - ISG
 
 ---
 
