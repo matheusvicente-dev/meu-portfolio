@@ -24,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
-const SITE_URL = "https://meu-portfolio-matz2.vercel.app";
+const SITE_URL = "https://meu-portfolio-matz.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

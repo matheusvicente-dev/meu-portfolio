@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://meu-portfolio-matz2.vercel.app/sitemap.xml",
+    sitemap: "https://meu-portfolio-matz.vercel.app/sitemap.xml",
   };
 }
