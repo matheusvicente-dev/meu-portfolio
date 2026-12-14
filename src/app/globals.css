@@ -1,79 +1,156 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --background: #07090e;
-    --foreground: #f1f5f9;
-    --card: #0f131c;
-    --card-foreground: #f8fafc;
-    --accent-cyan: #06b6d4;
-    --accent-emerald: #10b981;
-    --accent-purple: #8b5cf6;
-  }
+@theme inline {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-soft: var(--bg-surface-soft);
+  --color-folder: var(--bg-folder);
+  --color-folder-tab: var(--bg-folder-tab);
+  --color-inverse: var(--bg-inverse);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent-primary);
+  --color-accent-hover: var(--accent-hover);
+  --color-teal: var(--accent-secondary);
+  --color-border-ink: var(--border-ink);
+  --color-border-soft: var(--border-soft);
+}
+
+:root {
+  --bg-canvas: #eeefe9;
+  --bg-surface: #fcfcfa;
+  --bg-surface-soft: #e3e5dc;
+  --bg-folder: #f3d37a;
+  --bg-folder-tab: #e6bf5a;
+  --bg-inverse: #23251d;
+
+  --ink-primary: #23251d;
+  --ink-secondary: #4d4f46;
+  --ink-muted: #5c5f54;
+  --ink-on-dark: #eeefe9;
+  --ink-on-dark-muted: #c2c5b8;
+
+  --accent-primary: #e09100;
+  --accent-hover: #c98000;
+  --accent-secondary: #1b6b5c;
+  --accent-secondary-soft: #e1efea;
+
+  --border-ink: #23251d;
+  --border-soft: #c6c9be;
+}
+
+@layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
   }
 
   body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: rgba(16, 185, 129, 0.3);
-    color: #34d399;
+    background-color: var(--bg-folder);
+    color: var(--ink-primary);
   }
 
-  /* Custom Scrollbar */
+  :focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 3px;
+  }
+
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 9px;
   }
+
   ::-webkit-scrollbar-track {
-    background: #07090e;
+    background: var(--bg-canvas);
   }
+
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
-    border-radius: 9999px;
+    background: var(--border-soft);
+    border-radius: 4px;
+    border: 2px solid var(--bg-canvas);
   }
+
   ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+    background: var(--ink-muted);
   }
 }
 
-/* Glassmorphism & Custom effects */
-.glass-card {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.shadow-tactile-sm {
+  box-shadow: 2px 2px 0 var(--border-ink);
 }
 
-.glass-card:hover {
-  border-color: rgba(16, 185, 129, 0.3);
+.shadow-tactile-md {
+  box-shadow: 3px 3px 0 var(--border-ink);
 }
 
-.terminal-header-dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 9999px;
+.shadow-tactile-lg {
+  box-shadow: 5px 5px 0 var(--border-ink);
 }
 
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(1);
+.hero-title-mark {
+  display: inline-block;
+  background-image: linear-gradient(
+    transparent 68%,
+    var(--bg-folder) 68%,
+    var(--bg-folder) 96%,
+    transparent 96%
+  );
+  padding: 0 3px;
+}
+
+@keyframes pulseBar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
   }
   50% {
-    opacity: 0.8;
-    transform: scale(1.05);
+    transform: scaleY(1);
   }
 }
 
-.animate-pulse-glow {
-  animation: pulseGlow 6s ease-in-out infinite;
+.eq-bar {
+  transform-origin: bottom;
+  animation: pulseBar 1.2s ease-in-out infinite;
 }
 
+.eq-bar:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.eq-bar:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+.eq-bar:nth-child(4) {
+  animation-delay: 0.12s;
+}
+
+.eq-bar:nth-child(5) {
+  animation-delay: 0.44s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

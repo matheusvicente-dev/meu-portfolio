@@ -1,27 +1,24 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import AboutSection from "@/components/AboutSection";
-import TechStackSection from "@/components/TechStackSection";
 import ProjectsSection from "@/components/ProjectsSection";
+import TechStackSection from "@/components/TechStackSection";
+import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-[#07090e] text-slate-100 selection:bg-emerald-500/30 selection:text-emerald-300 font-sans overflow-x-hidden">
-      {/* Top Floating Navigation */}
+    <div className="min-h-screen flex flex-col bg-canvas text-ink">
       <Navbar />
 
-      {/* Main Content Sections */}
-      <main className="flex flex-col gap-8">
+      <main id="conteudo" className="flex-1">
         <HeroSection />
-        <AboutSection />
-        <TechStackSection />
         <ProjectsSection />
+        <TechStackSection />
+        <AboutSection />
         <ContactSection />
       </main>
 
-      {/* Footer */}
       <Footer />
     </div>
   );

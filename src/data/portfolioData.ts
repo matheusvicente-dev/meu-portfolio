@@ -1,245 +1,329 @@
-export interface Project {
+export type ProjectStatusTone = "commercial" | "wip" | "team";
+
+export interface FlagshipProject {
   id: string;
+  indexLabel: string;
   title: string;
-  tagline: string;
+  statusLabel: string;
+  statusTone: ProjectStatusTone;
   description: string;
-  category: "React / Next.js" | "Fullstack / PHP" | "Frontend Moderno" | "Todos";
-  tags: string[];
-  githubUrl: string;
-  liveUrl?: string;
-  featured: boolean;
-  metrics?: string;
+  roleCallout?: string;
   highlights: string[];
-  terminalCmd: string;
+  stack: string[];
+  image: string;
+  imageAlt: string;
+  imageCaption: string;
+  liveUrl?: string;
+  liveLabel?: string;
+  repoUrl?: string;
+  repoLabel?: string;
+  privateNote?: string;
+  featuredSpan?: "full" | "half";
 }
 
-export interface Skill {
+export interface SmallProjectMetric {
+  value: string;
+  label: string;
+}
+
+export interface SmallProject {
+  id: string;
+  title: string;
+  slug: string;
+  badge: string;
+  category: string;
+  year: string;
+  summary: string;
+  description: string;
+  metrics: SmallProjectMetric[];
+  highlights: string[];
+  stack: string[];
+  previewId: "pixel-cat" | "taskbar-media" | "generic";
+  repoUrl?: string;
+  liveUrl?: string;
+}
+
+export interface CapabilityGroup {
+  number: string;
+  title: string;
+  note: string;
+  tools: { name: string; color: string }[];
+}
+
+export interface TimelineEntry {
+  period: string;
+  title: string;
+  detail: string;
+}
+
+export interface LanguageEntry {
   name: string;
-  category: "frontend" | "backend" | "tools" | "database";
   level: string;
-  experience: string;
-  iconName: string;
-  command: string;
-  color: string;
+}
+
+export interface CertificationEntry {
+  title: string;
+  issuer: string;
 }
 
 export const PERSONAL_INFO = {
   name: "Matheus Vicente",
   fullName: "Matheus Vicente dos Santos Pinto",
+  monogram: "MV",
   role: "Desenvolvedor Web Fullstack",
-  status: "Disponível para novos projetos e oportunidades",
-  email: "",
+  location: "Caraguatatuba, Litoral Norte - SP",
+  availability: "Remoto ou híbrido · ADS (Dez/2026)",
+  educationShort: "Recém-formado em ADS — Centro Universitário Módulo (Dez/2026)",
   github: "https://github.com/matheusvicente-dev",
-  githubUsername: "matheusvicente-dev",
+  githubHandle: "github.com/matheusvicente-dev",
   linkedin: "https://www.linkedin.com/in/matheus-vicente-dos-santos-pinto/",
-  linkedinUsername: "matheus-vicente-dos-santos-pinto",
-  whatsapp: "https://wa.me/5512999999999", // personalizável
-  location: "Litoral Norte - SP, Brasil",
-  experienceContext: "Hospital Regional do Litoral Norte - ISG",
-  education: "Análise e Desenvolvimento de Sistemas (ADS)",
-  bio: "Estudante de Análise e Desenvolvimento de Sistemas (ADS) e profissional atuante no Hospital Regional do Litoral Norte - ISG. Especializando-me em JavaScript, TypeScript, React, Next.js, PHP moderno e modelagem de bancos de dados SQL.",
-};
+  linkedinHandle: "in/matheus-vicente-dos-santos-pinto",
+  heroEyebrow: "Caraguatatuba, Litoral Norte - SP",
+  heroAvailability: "Remoto ou híbrido · ADS (Dez/2026)",
+  heroLead:
+    "Sou Matheus Vicente, desenvolvedor fullstack recém-formado em Análise e Desenvolvimento de Sistemas. Construo sistemas em produção com TypeScript, React, Next.js, TanStack Start, Supabase e PostgreSQL/PostGIS — com atenção real a segurança, dados geoespaciais e utilitários desktop em Python.",
+  storyParagraphs: [
+    "Sou Matheus Vicente dos Santos Pinto, baseado em Caraguatatuba (Litoral Norte - SP) e disponível para atuação remota ou híbrida. Acabo de concluir a graduação em Análise e Desenvolvimento de Sistemas (ADS) no Centro Universitário Módulo (Dez/2026).",
+    "Antes de focar em tempo integral no desenvolvimento de software, passei mais de um ano como Jovem Aprendiz no Hospital Regional do Litoral Norte - ISG (Ago/2025 – Set/2026), apoiando rotinas de Comunicação, RH e TI. Essa vivência me ensinou a ouvir quem opera o sistema na ponta e a construir fluxos que funcionam sem atrapalhar o trabalho real.",
+    "No código, gosto de resolver problemas concretos: desde colocar um sistema de pizzaria no ar com impressão térmica e proteção contra adulteração de pedidos até criar ferramentas desktop em Python que deixam o uso diário do computador melhor.",
+  ],
+  closingTitle: "Aberto a oportunidades como dev fullstack e novos projetos.",
+  closingText:
+    "Se quiser conversar sobre vagas (remoto ou híbrido), conhecer a arquitetura de algum projeto privado ou trocar ideia sobre desenvolvimento, me chame direto no LinkedIn ou acompanhe meu código no GitHub.",
+} as const;
 
-export const SKILLS_DATA: Skill[] = [
-  // Frontend
+export const PROJECTS_DATA: FlagshipProject[] = [
   {
-    name: "React.js",
-    category: "frontend",
-    level: "Avançado",
-    experience: "Componentes, Hooks, Context API & State",
-    iconName: "Atom",
-    command: "npm i react react-dom",
-    color: "#06b6d4",
+    id: "pizzaria-capricho",
+    indexLabel: "01 / FLAGSHIP",
+    title: "Pizzaria Capricho",
+    statusLabel: "Projeto Comercial · Código Privado",
+    statusTone: "commercial",
+    description:
+      "Plataforma comercial completa de pedidos online, cardápio digital e operação de cozinha em produção. Permite montagem meia-a-meia, carrinho reativo, rastreio de pedido por token opaco e controle administrativo protegido com autenticação em dois fatores (2FA).",
+    highlights: [
+      "Monitor de cozinha em tempo real com impressão térmica formatada para bobinas de 58mm e 80mm.",
+      "Hardening de segurança e LGPD: recálculo de preços e itens via RPC place_order, validado em 2 rodadas de auditoria adversarial.",
+      "Backup diário criptografado do banco e monitoramento de disponibilidade via GitHub Actions.",
+    ],
+    stack: [
+      "React 19",
+      "TypeScript",
+      "TanStack Start",
+      "Supabase / RLS",
+      "Tailwind CSS v4",
+      "GitHub Actions",
+    ],
+    image: "/images/projects/pizzaria-capricho.png",
+    imageAlt:
+      "Captura de tela real da loja online Pizzaria Capricho mostrando o cardápio artesanal e a montagem de Pizza Meia a Meia",
+    imageCaption: "pizzaria-capricho.vercel.app · Print real de produção",
+    liveUrl: "https://pizzaria-capricho.vercel.app",
+    liveLabel: "Abrir site em produção",
+    privateNote: "Repositório privado (cliente real)",
+    featuredSpan: "full",
   },
   {
-    name: "Next.js",
-    category: "frontend",
-    level: "Intermediário/Avançado",
-    experience: "App Router, SSR, SSG, Server Actions",
-    iconName: "Layers",
-    command: "npx create-next-app@latest",
-    color: "#f8fafc",
+    id: "project-car",
+    indexLabel: "02 / FLAGSHIP",
+    title: "ProjectCar",
+    statusLabel: "Em desenvolvimento · Fase 1 concluída",
+    statusTone: "wip",
+    description:
+      "Mapa hiperlocal de preços de combustíveis e pontos de recarga elétrica para Ubatuba, Caraguatatuba, São Sebastião e Ilhabela — combinando dados oficiais da ANP, Open Charge Map e OpenStreetMap com atualização colaborativa.",
+    highlights: [
+      "Banco PostGIS no Supabase validado por polígonos oficiais do IBGE, com RLS, RPCs e pipelines automatizados de ingestão.",
+      "Privacidade e segurança desde o desenho: 6 ADRs, proteção contra GPS forjado com consenso de status EV e Edge Function LGPD (delete-my-account).",
+    ],
+    stack: [
+      "TypeScript",
+      "PostgreSQL",
+      "PostGIS",
+      "Supabase",
+      "Deno Edge Functions",
+      "GitHub Actions",
+    ],
+    image: "/images/projects/projectcar.png",
+    imageAlt:
+      "Captura de tela real do protótipo interativo do ProjectCar exibindo seleção de veículo, combustíveis e conectores elétricos",
+    imageCaption: "ProjectCar · Protótipo interativo UX & Fase 1 PostGIS",
+    privateNote: "Fase 1 validada no Supabase Cloud · Repositório privado",
+    featuredSpan: "half",
   },
   {
-    name: "JavaScript (ES6+)",
-    category: "frontend",
-    level: "Avançado",
-    experience: "Async/Await, DOM, Closures, APIs",
-    iconName: "Code2",
-    command: "node index.js",
-    color: "#f59e0b",
-  },
-  {
-    name: "TypeScript",
-    category: "frontend",
-    level: "Intermediário",
-    experience: "Interfaces, Generics, Type Safety",
-    iconName: "FileCode",
-    command: "npm i -D typescript",
-    color: "#3b82f6",
-  },
-  {
-    name: "Tailwind CSS",
-    category: "frontend",
-    level: "Avançado",
-    experience: "Design Responsivo, Dark Mode, UI Moderna",
-    iconName: "Palette",
-    command: "npm i tailwindcss @tailwindcss/postcss",
-    color: "#38bdf8",
-  },
-  {
-    name: "HTML5 & CSS3",
-    category: "frontend",
-    level: "Avançado",
-    experience: "Semântica, Flexbox, Grid, Animações",
-    iconName: "Globe",
-    command: "<!DOCTYPE html>",
-    color: "#f97316",
-  },
-
-  // Backend & Databases
-  {
-    name: "PHP Moderno",
-    category: "backend",
-    level: "Intermediário",
-    experience: "POO, Arquitetura MVC, PDO, CRUD Seguro",
-    iconName: "Server",
-    command: "php -S localhost:8000",
-    color: "#a855f7",
-  },
-  {
-    name: "Node.js",
-    category: "backend",
-    level: "Intermediário",
-    experience: "Express, REST APIs, JSON Handling",
-    iconName: "Cpu",
-    command: "node server.js",
-    color: "#22c55e",
-  },
-  {
-    name: "SQL & MySQL",
-    category: "database",
-    level: "Intermediário",
-    experience: "Queries Complexas, Joins, Relacionamentos",
-    iconName: "Database",
-    command: "SELECT * FROM users WHERE status = 'active';",
-    color: "#0284c7",
-  },
-  {
-    name: "PostgreSQL",
-    category: "database",
-    level: "Intermediário",
-    experience: "Modelagem de dados, Constraints, Índices",
-    iconName: "DatabaseBackup",
-    command: "psql -U postgres -d app_db",
-    color: "#336791",
-  },
-
-  // Tools & DevOps
-  {
-    name: "Git & GitHub",
-    category: "tools",
-    level: "Avançado",
-    experience: "Branches, PRs, Merge, Workflows CI",
-    iconName: "GitBranch",
-    command: "git commit -m 'feat: awesome update'",
-    color: "#ef4444",
-  },
-  {
-    name: "Linux & Bash",
-    category: "tools",
-    level: "Intermediário",
-    experience: "Scripts Shell, CLI, Gerenciamento de Servidor",
-    iconName: "Terminal",
-    command: "chmod +x deploy.sh && ./deploy.sh",
-    color: "#10b981",
+    id: "carafood",
+    indexLabel: "03 / FLAGSHIP",
+    title: "CaráFood (Caraguá FoodTech)",
+    statusLabel: "Projeto em Equipe · APS II",
+    statusTone: "team",
+    roleCallout:
+      "Meu papel na equipe: Engenharia de Dados, Back-End & Curadoria Territorial.",
+    description:
+      "Plataforma gastronômica hiperlocal cobrindo os 53 bairros de Caraguatatuba, nascida a partir do meu MVP inicial Prato Cheio e evoluída em equipe para monorepo completo com busca territorial, avaliação por tiers e painel de gestão.",
+    highlights: [
+      "Estruturação territorial dos 53 bairros e pipelines de dados gastronômicos integrados ao backend FastAPI + PostGIS.",
+      "Evolução documentada a partir do MVP individual Prato Cheio com foco em acessibilidade e performance.",
+    ],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "Python",
+      "PostgreSQL / PostGIS",
+      "Tailwind CSS",
+      "Docker",
+    ],
+    image: "/images/projects/carafood.png",
+    imageAlt:
+      "Captura de tela real do CaráFood em produção mostrando busca por pratos e filtro pelos 53 bairros de Caraguatatuba",
+    imageCaption: "carafood.vercel.app · Print real em produção",
+    liveUrl: "https://carafood.vercel.app",
+    liveLabel: "Ver ao vivo",
+    repoUrl: "https://github.com/GaboBiroo/caragua-foodtech-mono",
+    repoLabel: "Código no GitHub",
+    featuredSpan: "half",
   },
 ];
 
-export const PROJECTS_DATA: Project[] = [
+/* Estrutura pronta para crescer pela sincronização automática: basta adicionar novos itens aqui. */
+export const SMALL_PROJECTS_DATA: SmallProject[] = [
   {
-    id: "artisan-pie-studio",
-    title: "Artisan Pie Studio — Pizzaria Artesanal",
-    tagline: "Plataforma completa de delivery com personalização 'Meia a Meia', carrinho reativo e painel administrativo",
+    id: "pixel-cat-pet",
+    title: "Gatinho Pixel",
+    slug: "pixel-cat-pet",
+    badge: "Desktop Windows · Python",
+    category: "Desktop Windows",
+    year: "Dez/2026",
+    summary:
+      "Virtual pet nativo para Windows em pixel art procedural que caminha, reage ao mouse e respeita os ícones reais da barra de tarefas.",
     description:
-      "Aplicação web de alta fidelidade desenvolvida em React 19, TypeScript, TanStack Start/Router, Supabase e Tailwind CSS v4. Possui catálogo de pizzas artesanais, customização avançada de sabores meia a meia, carrinho dinâmico com cálculo de frete e painel administrativo completo para gestão de pedidos.",
-    category: "React / Next.js",
-    tags: ["React 19", "TypeScript", "TanStack Start", "Supabase", "Tailwind CSS", "Radix UI", "Zod"],
-    githubUrl: "https://github.com/matheusvicente-dev/artisan-pie-studio",
-    featured: true,
-    metrics: "Rotas Dinâmicas + Painel Admin + Supabase",
-    highlights: [
-      "Montagem de pizza customizada 'Meia a Meia' com seleção dinâmica de sabores",
-      "Carrinho reativo com persistência e checkout dinâmico",
-      "Painel Administrativo para gestão de produtos e controle de pedidos",
-      "Arquitetura moderna com TanStack Start, React 19, Radix UI e Supabase",
+      "Aplicativo desktop leve e autônomo desenvolvido em Python com Tkinter, Pillow e chamadas diretas às Win32 APIs. O mascote vive sobre a área de trabalho com fundo transparente, colar prateado, menu escuro próprio, ícone na bandeja do sistema e inicialização automática opcional no Windows.",
+    metrics: [
+      { value: "~9.2k linhas", label: "Código Python modular" },
+      { value: "26 animações", label: "Pixel art procedural" },
+      { value: "1.588 linhas", label: "Testes automatizados" },
+      { value: "Win32 nativo", label: "Colisão na taskbar" },
     ],
-    terminalCmd: "git clone https://github.com/matheusvicente-dev/artisan-pie-studio",
+    highlights: [
+      "Detecção em tempo real da geometria e das zonas de ícones da barra de tarefas do Windows.",
+      "Máquina de estados autônoma com ações como arranhar a borda da tela, perseguir borboleta, novelo de lã e modo descanso.",
+      "Menu contextual escuro customizado, bandeja do sistema, preferências persistidas e instalador de atalhos no Startup.",
+    ],
+    stack: [
+      "Python",
+      "Tkinter",
+      "Pillow",
+      "Win32 APIs",
+      "Testes Automatizados",
+    ],
+    previewId: "pixel-cat",
   },
   {
-    id: "portfolio-next",
-    title: "Portfólio Interativo DevTerminal",
-    tagline: "Portfólio moderno em Next.js com emulador de terminal interativo e tema dark refinado",
+    id: "taskbar-media-player",
+    title: "Taskbar Media Player",
+    slug: "taskbar-media-player",
+    badge: "Desktop Windows · PyQt6",
+    category: "Desktop Windows",
+    year: "Dez/2026",
+    summary:
+      "Pílula de mídia flutuante acoplada nativamente à barra de tarefas do Windows, com paleta pastel extraída da capa e pulso de áudio ao vivo.",
     description:
-      "Desenvolvido com Next.js 16, React 19, Tailwind CSS v4 e TypeScript. Apresenta um console interativo capaz de processar comandos em tempo real, navegação fluida sem saltos de tela, bento-grids e design com bordas ultra arredondadas.",
-    category: "React / Next.js",
-    tags: ["Next.js 16", "React 19", "Tailwind CSS v4", "TypeScript", "Canvas Confetti"],
-    githubUrl: "https://github.com/matheusvicente-dev/meu-portfolio",
-    liveUrl: "https://github.com/matheusvicente-dev/meu-portfolio",
-    featured: true,
-    metrics: "100% Responsivo & Zero Scroll Jump",
-    highlights: [
-      "Emulador de terminal interativo com scroll interno independente",
-      "Transições fluidas com micro-interações e efeitos de vidro (glassmorphism)",
-      "Design System escuro com estética de terminal e cartões bento arredondados",
+      "Mini-player desktop em Python e PyQt6 pensado para controlar YouTube Music e sessões de mídia do Windows (GSMTC) sem roubar o foco das janelas abertas. Extrai automaticamente uma paleta pastel da capa do álbum com transição suave, reage ao áudio do sistema via WASAPI e zera o consumo de CPU quando ocioso.",
+    metrics: [
+      { value: "~4.3k linhas", label: "6 módulos Python" },
+      { value: "0% CPU", label: "Quando oculto/ocioso" },
+      { value: "GSMTC + WASAPI", label: "Mídia & pulso ao vivo" },
+      { value: "Paleta viva", label: "Cor extraída da capa" },
     ],
-    terminalCmd: "git clone https://github.com/matheusvicente-dev/meu-portfolio",
-  },
-  {
-    id: "agencia-web",
-    title: "Agência Web Studio — Plataforma Institucional",
-    tagline: "Interface moderna para agência de desenvolvimento e criação de soluções digitais",
-    description:
-      "Plataforma institucional moderna voltada para apresentação de serviços de tecnologia, criação de sites e captação de clientes com design escuro arrojado e componentes altamente reutilizáveis.",
-    category: "Frontend Moderno",
-    tags: ["React", "TypeScript", "Tailwind CSS", "UI/UX", "Vite"],
-    githubUrl: "https://github.com/matheusvicente-dev/agencia",
-    featured: true,
-    metrics: "Design Responsivo & Alta Conversão",
     highlights: [
-      "Layout focado em conversão e posicionamento de serviços digitais",
-      "Estrutura modular com componentes isolados e tipagem estrita",
-      "Animações sutis e ótima retenção visual",
+      "Acoplamento nativo na barra de tarefas com janela no-activate topmost via Win32 APIs.",
+      "Engine de tema que lê a capa da faixa atual e interpola suavemente uma paleta pastel legível.",
+      "Monitor de áudio em tempo real (audio_pulse.py) e painel de customização de largura, opacidade e raio.",
     ],
-    terminalCmd: "git clone https://github.com/matheusvicente-dev/agencia",
-  },
-  {
-    id: "api-php-crud",
-    title: "API RESTful & Sistema MVC em PHP + MySQL",
-    tagline: "Arquitetura MVC robusta com proteção contra SQL Injection e suporte a PDO",
-    description:
-      "Sistema backend desenvolvido em PHP moderno com orientação a objetos, padrão MVC, conexão segura via PDO e modelagem estruturada em MySQL. Inclui endpoints JSON e tratamento granular de exceções.",
-    category: "Fullstack / PHP",
-    tags: ["PHP Moderno", "MySQL", "MVC", "PDO", "REST API", "SQL"],
-    githubUrl: "https://github.com/matheusvicente-dev",
-    featured: true,
-    metrics: "Segurança PDO & Prepared Statements",
-    highlights: [
-      "Camada de persistência segura com PDO e transações atômicas",
-      "Estrutura modular MVC facilitando manutenção e testes",
-      "Roteamento dinâmico e validação de payloads",
-    ],
-    terminalCmd: "php -S localhost:8000 -t public/",
+    stack: ["Python", "PyQt6", "Win32 APIs", "GSMTC", "WASAPI"],
+    previewId: "taskbar-media",
   },
 ];
 
-export const TERMINAL_COMMANDS_HELP = [
-  { cmd: "help", desc: "Exibe todos os comandos disponíveis no terminal" },
-  { cmd: "about", desc: "Apresenta o resumo sobre Matheus Vicente e sua formação" },
-  { cmd: "skills", desc: "Lista as principais tecnologias e linguagens dominadas" },
-  { cmd: "projects", desc: "Mostra os projetos em destaque e links de acesso" },
-  { cmd: "contact", desc: "Exibe canais de contato (Email, GitHub, LinkedIn)" },
-  { cmd: "linkedin", desc: "Abre o perfil profissional oficial no LinkedIn" },
-  { cmd: "clear", desc: "Limpa a tela do terminal" },
-  { cmd: "sudo hire", desc: "Gera mensagem prioritária para contratação imediata 😉" },
+export const CAPABILITIES_DATA: CapabilityGroup[] = [
+  {
+    number: "01",
+    title: "Fullstack TypeScript",
+    note: "Interfaces responsivas, fluxos complexos de estado e aplicações SSR/SPA rápidas.",
+    tools: [
+      { name: "TypeScript", color: "#3178C6" },
+      { name: "React 19", color: "#087EA4" },
+      { name: "Next.js", color: "#23251D" },
+      { name: "TanStack Start", color: "#1B6B5C" },
+      { name: "TanStack Router & Query", color: "#E09100" },
+      { name: "Tailwind CSS v4", color: "#0284C7" },
+      { name: "Vite", color: "#C98000" },
+    ],
+  },
+  {
+    number: "02",
+    title: "Backend & Dados",
+    note: "Regras de negócio direto no banco, consultas geoespaciais e pipelines de ingestão.",
+    tools: [
+      { name: "Supabase", color: "#1B6B5C" },
+      { name: "PostgreSQL", color: "#336791" },
+      { name: "PostGIS", color: "#2E7D32" },
+      { name: "PLpgSQL", color: "#23251D" },
+      { name: "RLS & RPCs", color: "#C98000" },
+      { name: "Edge Functions", color: "#4D4F46" },
+      { name: "FastAPI", color: "#009688" },
+    ],
+  },
+  {
+    number: "03",
+    title: "Python & Desktop",
+    note: "Utilitários nativos para Windows, integração com barra de tarefas, áudio e redes.",
+    tools: [
+      { name: "Python", color: "#3776AB" },
+      { name: "PyQt6", color: "#1B6B5C" },
+      { name: "Tkinter & Pillow", color: "#E09100" },
+      { name: "Win32 APIs", color: "#23251D" },
+      { name: "WASAPI & GSMTC", color: "#8C592B" },
+      { name: "Sockets TCP/UDP", color: "#4D4F46" },
+    ],
+  },
+  {
+    number: "04",
+    title: "Segurança & Ops",
+    note: "Testes práticos contra fraudes de preço, RLS auditado, CI e backups automatizados.",
+    tools: [
+      { name: "AppSec & LGPD", color: "#B34E2E" },
+      { name: "Auditoria Adversarial", color: "#23251D" },
+      { name: "Docker", color: "#0B72B9" },
+      { name: "GitHub Actions", color: "#4D4F46" },
+      { name: "Vitest", color: "#6E9F18" },
+      { name: "Vercel", color: "#23251D" },
+    ],
+  },
+];
+
+export const TIMELINE_DATA: TimelineEntry[] = [
+  {
+    period: "Dez/2026",
+    title: "Análise e Desenvolvimento de Sistemas (ADS)",
+    detail: "Centro Universitário Módulo — Recém-formado",
+  },
+  {
+    period: "Ago/25 – Set/26",
+    title: "Hospital Regional do Litoral Norte - ISG",
+    detail: "Ex-Jovem Aprendiz · Comunicação, RH e TI",
+  },
+];
+
+export const LANGUAGES_DATA: LanguageEntry[] = [
+  { name: "Português", level: "Nativo" },
+  { name: "Inglês", level: "Intermediário" },
+  { name: "Italiano", level: "Intermediário" },
+  { name: "Espanhol", level: "Básico" },
+];
+
+export const CERTIFICATIONS_DATA: CertificationEntry[] = [
+  { title: "Administrando Banco de Dados", issuer: "Fundação Bradesco (15h)" },
+  { title: "HTML, CSS e JavaScript", issuer: "Fundação Bradesco (2h)" },
+  { title: "Temas Transversais", issuer: "Cruzeiro do Sul (40h)" },
 ];

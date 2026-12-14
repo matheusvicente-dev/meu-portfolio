@@ -1,65 +1,56 @@
-# 🚀 Portfólio Profissional — Matheus Vicente
+# Portfólio Profissional — Matheus Vicente
 
----
+Portfólio web em Next.js 16 construído com a direção visual **Mesa de Trabalho** (papel aveia `#EEEFE9`, superfícies `#FCFCFA`, bordas táteis e pasta física interativa para projetos menores).
 
-## 💻 Visual & Funcionalidades
+## Destaques
 
-- ⚡ **Emulador de Terminal Interativo:** Terminal executável direto no navegador que responde a comandos como `help`, `about`, `skills`, `projects`, `contact`, `sudo hire` e atalhos rápidos.
-- 🎨 **Design System Escuro & Futurista:** Fundo com profundidade (`#07090e`), efeitos de vidro (*glassmorphism*), iluminação ambiente (*glow*) e bordas arredondadas (`rounded-3xl` e `rounded-full`).
-- 📱 **100% Responsivo:** Adaptado com precisão para dispositivos móveis, tablets e telas widescreen.
-- 🧩 **Bento Grid & Filtros Dinâmicos:** Seções de Sobre Mim, Habilidades e Projetos com categorização reativa em tempo real.
-- 📬 **Formulário de Contato com Feedback em Tempo Real:** Validações com visual de terminal e celebração interativa com confetes (*canvas-confetti*).
-- 📋 **Comandos Copiáveis em 1 Clique:** Copie comandos de terminal e endereço de email instantaneamente para o clipboard.
+- **Projetos Principais com Capturas Reais:** **Pizzaria Capricho**, **ProjectCar** e **CaráFood**, com visualização ampliável e fichas técnicas reais.
+- **Pasta Interativa de Pequenos Projetos & Feitos (`SmallProjectsFolder`):** Pasta amarela-kraft com janela exploradora (`?pasta=feitos`), filtro por categoria, busca, alternância Grade/Lista e ficha detalhada de **Gatinho Pixel** e **Taskbar Media Player**.
+- **Fonte Única de Dados (`src/data/portfolioData.ts`):** Bio, trajetória, capacidades técnicas, projetos flagships e pequenos projetos centralizados e fáceis de sincronizar.
+- **Acessibilidade e Segurança:** Sem formulário simulado, sem e-mail pessoal exposto, suporte a `prefers-reduced-motion`, foco visível, `robots.ts`, `sitemap.ts` e security headers em `next.config.ts`.
 
----
+## Stack
 
-## 🛠️ Stack Tecnológica
+- **Framework:** Next.js 16 (App Router) + React 19
+- **Linguagem:** TypeScript
+- **Estilização:** Tailwind CSS v4 (`@theme inline`)
+- **Tipografia:** Bricolage Grotesque, Instrument Sans e JetBrains Mono (`next/font/google`)
+- **Ícones:** Lucide React + SVGs customizados em `src/components/Icons.tsx`
 
-- **Framework:** [Next.js 16 (App Router)](https://nextjs.org/)
-- **Biblioteca UI:** [React 19](https://react.dev/)
-- **Estilização:** [Tailwind CSS v4](https://tailwindcss.com/)
-- **Linguagem:** [TypeScript](https://www.typescriptlang.org/)
-- **Ícones:** [Lucide React](https://lucide.dev/) + Custom SVGs
-- **Efeitos & Animações:** [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti)
-
----
-
-## 📁 Estrutura do Projeto
+## Estrutura
 
 ```text
 meuportifolio/
-├── public/                 # Assets estáticos
+├── docs/
+│   └── DESIGN_SYSTEM_RULES.md   # Regras do Design System (Figma MCP)
+├── public/
+│   └── images/projects/         # Capturas reais dos projetos flagships
 ├── src/
 │   ├── app/
-│   │   ├── globals.css     # Estilos globais, tema dark, glow & scrollbars
-│   │   ├── layout.tsx      # Metadados SEO, fontes Geist e estrutura raiz
-│   │   └── page.tsx        # Página principal com todas as seções
+│   │   ├── globals.css          # Tokens Mesa de Trabalho & @theme inline
+│   │   ├── layout.tsx           # Fontes Google, SEO e skip-link
+│   │   ├── page.tsx             # Composição das seções
+│   │   ├── robots.ts
+│   │   └── sitemap.ts
 │   ├── components/
-│   │   ├── Navbar.tsx             # Barra de navegação flutuante
-│   │   ├── HeroSection.tsx        # Seção de apresentação & hero
-│   │   ├── TerminalSimulator.tsx  # Simulador de terminal interativo
-│   │   ├── AboutSection.tsx       # Sobre mim & Bento Grid
-│   │   ├── TechStackSection.tsx   # Habilidades categorizadas
-│   │   ├── ProjectsSection.tsx    # Showcase de projetos
-│   │   ├── ContactSection.tsx     # Formulário de contato terminal
-│   │   ├── Footer.tsx             # Rodapé com status shell
-│   │   └── Icons.tsx              # Componentes de ícones SVG customizados
+│   │   ├── Navbar.tsx
+│   │   ├── HeroSection.tsx
+│   │   ├── ProjectsSection.tsx
+│   │   ├── SmallProjectsFolder.tsx
+│   │   ├── TechStackSection.tsx
+│   │   ├── AboutSection.tsx
+│   │   ├── ContactSection.tsx
+│   │   ├── Footer.tsx
+│   │   └── Icons.tsx
 │   └── data/
-│       └── portfolioData.ts       # Dados centrais (Bio, Skills, Projetos, Comandos)
-├── package.json
-└── README.md
+│       └── portfolioData.ts     # Fonte única de dados
+├── next.config.ts
+└── package.json
 ```
 
----
-
-## 👤 Autor
+## Autor
 
 **Matheus Vicente dos Santos Pinto**
-- 💼 LinkedIn: [matheus-vicente-dos-santos-pinto](https://www.linkedin.com/in/matheus-vicente-dos-santos-pinto/)
-- 🐙 GitHub: [@matheusvicente-dev](https://github.com/matheusvicente-dev)
-- 📧 Email: [](mailto:)
-- 🎓 Formação: Análise e Desenvolvimento de Sistemas (ADS)
-
----
-
-*Desenvolvido com foco em alta performance, código limpo e design moderno.*
+- LinkedIn: [matheus-vicente-dos-santos-pinto](https://www.linkedin.com/in/matheus-vicente-dos-santos-pinto/)
+- GitHub: [@matheusvicente-dev](https://github.com/matheusvicente-dev)
+- Formação: Análise e Desenvolvimento de Sistemas (ADS) — Centro Universitário Módulo
