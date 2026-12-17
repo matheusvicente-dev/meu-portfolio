@@ -181,7 +181,7 @@ export default function HeroSection() {
                     Pasta: Pequenos Projetos &amp; Feitos ({folderCount})
                   </span>
                   <span className="block text-[12.5px] text-[#3A382C] truncate">
-                    Gatinho Pixel e Taskbar Media Player em Python para Windows
+                    GatoMatz e Taskbar Media Player em Python para Windows
                   </span>
                 </span>
               </span>

@@ -189,7 +189,7 @@ export const PROJECTS_DATA: FlagshipProject[] = [
 export const SMALL_PROJECTS_DATA: SmallProject[] = [
   {
     id: "pixel-cat-pet",
-    title: "Gatinho Pixel",
+    title: "GatoMatz",
     slug: "pixel-cat-pet",
     badge: "Desktop Windows · Python + Blender 3D",
     category: "Desktop Windows",
@@ -197,12 +197,12 @@ export const SMALL_PROJECTS_DATA: SmallProject[] = [
     summary:
       "Companheiro desktop nativo para Windows em 3D realista (Blender Cycles) a até 144 FPS, que caminha, interage com o cursor e respeita os ícones da barra de tarefas.",
     description:
-      "Aplicativo desktop leve e autônomo desenvolvido em Python com Tkinter, Pillow e chamadas diretas às Win32 APIs, equipado com sprites 3D de um gato Maine Coon modelado e renderizado no Blender 5.3 (Cycles HIP). Inclui 26 animações principais, 39 clipes de transição contínua, 8 ícones de reação em 3D, colar prateado com física gravitacional, balões suavizados, menu escuro próprio, ícone 3D na bandeja e fluidez configurável de 24 a 144 FPS.",
+      "Aplicativo desktop leve e autônomo desenvolvido em Python com Tkinter, Pillow e chamadas diretas às Win32 APIs, equipado com sprites 3D de um gato Maine Coon modelado e renderizado no Blender 5.3 (Cycles HIP). Inclui 26 animações principais, 39 clipes de transição contínua, 8 ícones de reação em 3D, colar prateado com física gravitacional, balões suavizados, menu escuro próprio, ícone 3D na bandeja e fluidez configurável de 24 a 144 FPS. Distribuído como um único GatoMatz.exe, que roda sem instalar nada.",
     metrics: [
-      { value: "~12.4k linhas", label: "Python + pipeline 3D" },
+      { value: "~12k linhas", label: "Python + pipeline 3D" },
       { value: "65 clipes 3D", label: "26 animações + 39 transições" },
       { value: "24–144 FPS", label: "Fluidez configurável (Cycles)" },
-      { value: "44 testes", label: "1.894 linhas automatizadas" },
+      { value: "45 testes", label: "1.864 linhas automatizadas" },
     ],
     highlights: [
       "Escultura, pelagem direcional e rig articulado no Blender 5.3 (Cycles HIP) gerando 5.115 quadros únicos em pacotes WebP RGBA.",
@@ -217,6 +217,7 @@ export const SMALL_PROJECTS_DATA: SmallProject[] = [
       "Testes Automatizados",
     ],
     previewId: "pixel-cat",
+    repoUrl: "https://github.com/matheusvicente-dev/gatomatz",
   },
   {
     id: "taskbar-media-player",
