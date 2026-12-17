@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
 import {
@@ -35,30 +36,13 @@ function SmallProjectPreview({
           <div className="bg-[#FFFDF7] border border-ink rounded-md px-2 py-1 font-mono text-[11px] text-ink self-start">
             prrr~
           </div>
-          <svg
+          <Image
+            src="/images/projects/gatinho-3d.png"
+            alt="Gatinho 3D Maine Coon renderizado em Blender Cycles"
             width={catSize}
             height={catSize}
-            viewBox="0 0 24 24"
-            shapeRendering="crispEdges"
-            aria-hidden="true"
-          >
-            <rect x="5" y="4" width="3" height="3" fill="#A96E38" />
-            <rect x="16" y="4" width="3" height="3" fill="#A96E38" />
-            <rect x="5" y="7" width="14" height="9" fill="#D99F62" />
-            <rect x="8" y="7" width="2" height="3" fill="#8C592B" />
-            <rect x="14" y="7" width="2" height="3" fill="#8C592B" />
-            <rect x="11" y="7" width="2" height="2" fill="#8C592B" />
-            <rect x="8" y="11" width="2" height="2" fill="#23251D" />
-            <rect x="14" y="11" width="2" height="2" fill="#23251D" />
-            <rect x="11" y="13" width="2" height="1" fill="#C97268" />
-            <rect x="6" y="16" width="12" height="5" fill="#D99F62" />
-            <rect x="7" y="16" width="10" height="1" fill="#C6C9BE" />
-            <rect x="11" y="17" width="2" height="2" fill="#FCFCFA" />
-            <rect x="18" y="15" width="3" height="2" fill="#A96E38" />
-            <rect x="20" y="13" width="2" height="3" fill="#D99F62" />
-            <rect x="7" y="21" width="3" height="2" fill="#F6E5D0" />
-            <rect x="14" y="21" width="3" height="2" fill="#F6E5D0" />
-          </svg>
+            className="object-contain select-none"
+          />
           <div
             className="w-[18px] h-[18px] rounded-full bg-accent border border-ink mb-0.5"
             aria-hidden="true"
@@ -71,7 +55,7 @@ function SmallProjectPreview({
             <span className="w-2.5 h-2.5 rounded-[2px] bg-teal" />
           </div>
           <span className="font-mono text-[10px] text-canvas">
-            taskbar colisão ON
+            144 FPS · taskbar ON
           </span>
         </div>
       </div>
@@ -289,23 +273,14 @@ export default function SmallProjectsFolder() {
                         }`}
                       >
                         {item.previewId === "pixel-cat" ? (
-                          <svg
-                            width="28"
-                            height="28"
-                            viewBox="0 0 16 16"
-                            shapeRendering="crispEdges"
-                          >
-                            <rect x="3" y="2" width="2" height="2" fill="#B57B42" />
-                            <rect x="11" y="2" width="2" height="2" fill="#B57B42" />
-                            <rect x="3" y="4" width="10" height="7" fill="#D49B5E" />
-                            <rect x="5" y="4" width="2" height="2" fill="#8C592B" />
-                            <rect x="9" y="4" width="2" height="2" fill="#8C592B" />
-                            <rect x="5" y="7" width="2" height="2" fill="#23251D" />
-                            <rect x="9" y="7" width="2" height="2" fill="#23251D" />
-                            <rect x="7" y="9" width="2" height="1" fill="#C97268" />
-                            <rect x="4" y="11" width="8" height="3" fill="#D49B5E" />
-                            <rect x="7" y="11" width="2" height="2" fill="#C6C9BE" />
-                          </svg>
+                          <Image
+                            src="/images/projects/gatinho-3d-icon.png"
+                            alt=""
+                            width={32}
+                            height={32}
+                            className="object-contain"
+                            aria-hidden="true"
+                          />
                         ) : (
                           <svg
                             width="28"
@@ -387,7 +362,7 @@ export default function SmallProjectsFolder() {
                   </h3>
                   <p className="text-sm text-ink-secondary leading-relaxed">
                     Ferramentas autorais construídas fora da web — entre elas
-                    um mascote em pixel art integrado à barra de tarefas do
+                    um gatinho 3D em Blender Cycles integrado à barra de tarefas do
                     Windows e uma pílula de mídia em PyQt6 com pulso de áudio ao
                     vivo.
                   </p>
