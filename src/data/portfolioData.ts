@@ -195,19 +195,19 @@ export const SMALL_PROJECTS_DATA: SmallProject[] = [
     category: "Desktop Windows",
     year: "Dez/2026",
     summary:
-      "Companheiro desktop nativo para Windows em 3D realista (Blender Cycles) a até 144 FPS, que caminha, interage com o cursor e respeita os ícones da barra de tarefas.",
+      "Companheiro desktop nativo para Windows em 3D realista (Blender Cycles) a até 144 FPS, que reage à gravidade, anda em cima das janelas abertas, caça o cursor e respeita os ícones da barra de tarefas.",
     description:
-      "Aplicativo desktop leve e autônomo desenvolvido em Python com Tkinter, Pillow e chamadas diretas às Win32 APIs, equipado com sprites 3D de um gato Maine Coon modelado e renderizado no Blender 5.3 (Cycles HIP). Inclui 26 animações principais, 39 clipes de transição contínua, 8 ícones de reação em 3D, colar prateado com física gravitacional, balões suavizados, menu escuro próprio, ícone 3D na bandeja e fluidez configurável de 24 a 144 FPS. Distribuído como um único GatoMatz.exe, que roda sem instalar nada.",
+      "Aplicativo desktop leve e autônomo desenvolvido em Python com Tkinter, Pillow e chamadas diretas às Win32 APIs, equipado com sprites 3D de um gato Maine Coon modelado e renderizado no Blender 5.3 (Cycles HIP). Inclui 34 animações principais, 46 clipes de transição contínua, física de arraste (balanço, arremesso, batida na borda e queda de pé), 8 ícones de reação em 3D, colar prateado com física gravitacional, balões suavizados, menu escuro próprio, ícone 3D na bandeja e fluidez configurável de 24 a 144 FPS. Distribuído como um único GatoMatz.exe, que roda sem instalar nada.",
     metrics: [
       { value: "~12k linhas", label: "Python + pipeline 3D" },
-      { value: "65 clipes 3D", label: "26 animações + 39 transições" },
+      { value: "80 clipes 3D", label: "34 animações + 46 transições" },
       { value: "24–144 FPS", label: "Fluidez configurável (Cycles)" },
-      { value: "45 testes", label: "1.864 linhas automatizadas" },
+      { value: "64 testes", label: "2.387 linhas automatizadas" },
     ],
     highlights: [
-      "Escultura, pelagem direcional e rig articulado no Blender 5.3 (Cycles HIP) gerando 5.115 quadros únicos em pacotes WebP RGBA.",
+      "Escultura, pelagem direcional e rig articulado no Blender 5.3 (Cycles HIP) gerando 7.230 quadros únicos em pacotes WebP RGBA.",
       "Sistema contínuo de transições 3D entre posturas (sentar, levantar, deitar, virar e queda ao soltar), com 8 ícones 3D e balões suavizados.",
-      "Arraste livre com bombeamento de eventos a 144 FPS, detecção em tempo real dos ícones da barra de tarefas e janela sem roubo de foco via Win32.",
+      "Física de arraste a 144 FPS e detecção em tempo real das janelas abertas e dos ícones da barra de tarefas via Win32, lendo só a posição das janelas e sem roubar o foco.",
     ],
     stack: [
       "Python",
