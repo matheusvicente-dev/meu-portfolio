@@ -227,12 +227,12 @@ export const SMALL_PROJECTS_DATA: SmallProject[] = [
     category: "Desktop Windows",
     year: "Dez/2026",
     summary:
-      "Mini-player que vive dentro da barra de tarefas do Windows 11, com o visual dos botões nativos, e encolhe sozinho para não cobrir os ícones.",
+      "Mini-player que vive dentro da barra de tarefas do Windows 11, com o visual dos botões nativos, encolhe sozinho para não cobrir os ícones e, quando fechado, continua a um clique na bandeja.",
     description:
-      "Mini-player desktop em Python e PyQt6 pensado para controlar YouTube Music e sessões de mídia do Windows (GSMTC) sem roubar o foco das janelas abertas. A janela é filha da própria barra: desliza e se esconde junto com ela. A posição real de cada ícone vem da UI Automation, e o indicador embaixo da capa acompanha o áudio do sistema via WASAPI.",
+      "Mini-player desktop em Python e PyQt6 pensado para controlar YouTube Music e sessões de mídia do Windows (GSMTC) sem roubar o foco das janelas abertas. A janela é filha da própria barra: desliza e se esconde junto com ela. A posição real de cada ícone vem da UI Automation, e o indicador embaixo da capa pulsa com o áudio do sistema via WASAPI. Ao fechar, o ícone fica na bandeja para chamar o player de volta, e as preferências são gravadas de forma atômica para resistir a um desligamento no meio da gravação.",
     metrics: [
       { value: "~3.3k linhas", label: "7 módulos Python" },
-      { value: "54 testes", label: "Encaixe, abertura e interface" },
+      { value: "58 testes", label: "Encaixe, abertura e interface" },
       { value: "GSMTC + WASAPI", label: "Mídia & pulso ao vivo" },
       { value: "Tema do Windows", label: "Claro, escuro e cor de destaque" },
     ],
@@ -240,6 +240,7 @@ export const SMALL_PROJECTS_DATA: SmallProject[] = [
       "Janela PyQt6 embutida como filha da barra de tarefas via Win32 APIs, sem ficar flutuando por cima.",
       "Detecção dos ícones por UI Automation em thread separada: o player encolhe na hora quando um botão se aproxima.",
       "Abertura do YouTube Music escondido na bandeja em cerca de 35 ms, com monitor de áudio em tempo real (audio_pulse.py).",
+      "Fechado, o player volta pelo ícone da bandeja, pelo atalho ou sozinho quando o YouTube Music abre.",
     ],
     stack: ["Python", "PyQt6", "Win32 APIs", "UI Automation", "GSMTC", "WASAPI"],
     previewId: "taskbar-media",
