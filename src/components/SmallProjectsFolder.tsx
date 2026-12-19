@@ -24,7 +24,7 @@ function SmallProjectPreview({
   if (previewId === "pixel-cat") {
     const maxW = large ? "max-w-[360px]" : "max-w-[260px]";
     const minH = large ? "min-h-[134px]" : "min-h-[104px]";
-    const catSize = large ? 86 : 68;
+    const [catW, catH] = large ? [91, 108] : [67, 80];
 
     return (
       <div
@@ -37,11 +37,11 @@ function SmallProjectPreview({
             prrr~
           </div>
           <Image
-            src="/images/projects/gatinho-3d.png"
-            alt="Gatinho 3D Maine Coon renderizado em Blender Cycles"
-            width={catSize}
-            height={catSize}
-            className="object-contain select-none"
+            src="/images/projects/gatinho-3d-caixa.png"
+            alt="Gatinho 3D Maine Coon entrando em uma caixa de papelão, renderizado em Blender Cycles"
+            width={catW}
+            height={catH}
+            className="-mb-2 object-contain select-none"
           />
           <div
             className="w-[18px] h-[18px] rounded-full bg-accent border border-ink mb-0.5"
