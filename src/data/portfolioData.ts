@@ -244,6 +244,7 @@ export const SMALL_PROJECTS_DATA: SmallProject[] = [
     ],
     stack: ["Python", "PyQt6", "Win32 APIs", "UI Automation", "GSMTC", "WASAPI"],
     previewId: "taskbar-media",
+    repoUrl: "https://github.com/matheusvicente-dev/taskbar-media-player",
   },
 ];
 
