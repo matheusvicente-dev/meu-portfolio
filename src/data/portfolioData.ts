@@ -227,21 +227,21 @@ export const SMALL_PROJECTS_DATA: SmallProject[] = [
     category: "Desktop Windows",
     year: "Dez/2026",
     summary:
-      "Pílula de mídia flutuante acoplada nativamente à barra de tarefas do Windows, com paleta pastel extraída da capa e pulso de áudio ao vivo.",
+      "Mini-player que vive dentro da barra de tarefas do Windows 11, com o visual dos botões nativos, e encolhe sozinho para não cobrir os ícones.",
     description:
-      "Mini-player desktop em Python e PyQt6 pensado para controlar YouTube Music e sessões de mídia do Windows (GSMTC) sem roubar o foco das janelas abertas. Extrai automaticamente uma paleta pastel da capa do álbum com transição suave, reage ao áudio do sistema via WASAPI e zera o consumo de CPU quando ocioso.",
+      "Mini-player desktop em Python e PyQt6 pensado para controlar YouTube Music e sessões de mídia do Windows (GSMTC) sem roubar o foco das janelas abertas. A janela é filha da própria barra: desliza e se esconde junto com ela. A posição real de cada ícone vem da UI Automation, e o indicador embaixo da capa acompanha o áudio do sistema via WASAPI.",
     metrics: [
-      { value: "~4.3k linhas", label: "6 módulos Python" },
-      { value: "0% CPU", label: "Quando oculto/ocioso" },
+      { value: "~3.2k linhas", label: "6 módulos Python" },
+      { value: "48 testes", label: "Encaixe, abertura e interface" },
       { value: "GSMTC + WASAPI", label: "Mídia & pulso ao vivo" },
-      { value: "Paleta viva", label: "Cor extraída da capa" },
+      { value: "Tema do Windows", label: "Claro, escuro e cor de destaque" },
     ],
     highlights: [
-      "Acoplamento nativo na barra de tarefas com janela no-activate topmost via Win32 APIs.",
-      "Engine de tema que lê a capa da faixa atual e interpola suavemente uma paleta pastel legível.",
-      "Monitor de áudio em tempo real (audio_pulse.py) e painel de customização de largura, opacidade e raio.",
+      "Janela PyQt6 embutida como filha da barra de tarefas via Win32 APIs, sem ficar flutuando por cima.",
+      "Detecção dos ícones por UI Automation em thread separada: o player encolhe na hora quando um botão se aproxima.",
+      "Abertura do YouTube Music escondido na bandeja em cerca de 35 ms, com monitor de áudio em tempo real (audio_pulse.py).",
     ],
-    stack: ["Python", "PyQt6", "Win32 APIs", "GSMTC", "WASAPI"],
+    stack: ["Python", "PyQt6", "Win32 APIs", "UI Automation", "GSMTC", "WASAPI"],
     previewId: "taskbar-media",
   },
 ];

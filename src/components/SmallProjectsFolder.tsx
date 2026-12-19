@@ -70,7 +70,7 @@ function SmallProjectPreview({
         className={`w-full ${maxW} bg-ink border-[1.5px] border-ink rounded-lg px-3 py-4 flex flex-col gap-3`}
       >
         <div className="flex items-center justify-between font-mono text-[10px] text-[#C2C5B8]">
-          <span>Windows Taskbar Overlay</span>
+          <span>Dentro da taskbar</span>
           <span>WASAPI Live</span>
         </div>
         <div className="bg-[#EAE2D3] border-[1.5px] border-border-soft rounded-full py-1.5 pl-2 pr-3 flex items-center justify-between gap-2.5">
@@ -87,7 +87,7 @@ function SmallProjectPreview({
                 YouTube Music
               </div>
               <div className="font-mono text-[9.5px] text-ink-secondary">
-                Paleta pastel ativa
+                Tocando agora
               </div>
             </div>
           </div>
@@ -103,8 +103,8 @@ function SmallProjectPreview({
           </div>
         </div>
         <div className="flex justify-between font-mono text-[10px] text-canvas">
-          <span>No-activate topmost</span>
-          <span>0% CPU ocioso</span>
+          <span>Win32 + PyQt6</span>
+          <span>Desvia dos ícones</span>
         </div>
       </div>
     );
@@ -363,8 +363,7 @@ export default function SmallProjectsFolder() {
                   <p className="text-sm text-ink-secondary leading-relaxed">
                     Ferramentas autorais construídas fora da web — entre elas
                     um gatinho 3D em Blender Cycles integrado à barra de tarefas do
-                    Windows e uma pílula de mídia em PyQt6 com pulso de áudio ao
-                    vivo.
+                    Windows e um player de música em PyQt6 que mora dentro dela.
                   </p>
                 </div>
 
