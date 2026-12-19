@@ -202,12 +202,12 @@ export const SMALL_PROJECTS_DATA: SmallProject[] = [
       { value: "~12k linhas", label: "Python + pipeline 3D" },
       { value: "80 clipes 3D", label: "34 animações + 46 transições" },
       { value: "24–144 FPS", label: "Fluidez configurável (Cycles)" },
-      { value: "68 testes", label: "2.562 linhas automatizadas" },
+      { value: "69 testes", label: "2.599 linhas automatizadas" },
     ],
     highlights: [
       "Escultura, pelagem direcional e rig articulado no Blender 5.3 (Cycles HIP) gerando 7.230 quadros únicos em pacotes WebP RGBA.",
       "Sistema contínuo de transições 3D entre posturas (sentar, levantar, deitar, virar e queda ao soltar), com 8 ícones 3D e balões suavizados.",
-      "Física de arraste a 144 FPS e detecção em tempo real das janelas abertas e dos ícones da barra de tarefas via Win32, lendo só a posição das janelas e sem roubar o foco.",
+      "Física de arraste a 144 FPS e detecção em tempo real das janelas abertas, dos ícones e dos programas encaixados na barra de tarefas via Win32, lendo só a posição das janelas e sem roubar o foco.",
     ],
     stack: [
       "Python",
