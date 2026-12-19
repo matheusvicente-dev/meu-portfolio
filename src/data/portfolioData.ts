@@ -231,8 +231,8 @@ export const SMALL_PROJECTS_DATA: SmallProject[] = [
     description:
       "Mini-player desktop em Python e PyQt6 pensado para controlar YouTube Music e sessões de mídia do Windows (GSMTC) sem roubar o foco das janelas abertas. A janela é filha da própria barra: desliza e se esconde junto com ela. A posição real de cada ícone vem da UI Automation, e o indicador embaixo da capa acompanha o áudio do sistema via WASAPI.",
     metrics: [
-      { value: "~3.2k linhas", label: "6 módulos Python" },
-      { value: "48 testes", label: "Encaixe, abertura e interface" },
+      { value: "~3.3k linhas", label: "7 módulos Python" },
+      { value: "54 testes", label: "Encaixe, abertura e interface" },
       { value: "GSMTC + WASAPI", label: "Mídia & pulso ao vivo" },
       { value: "Tema do Windows", label: "Claro, escuro e cor de destaque" },
     ],
