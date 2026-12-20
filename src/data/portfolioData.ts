@@ -195,19 +195,20 @@ export const SMALL_PROJECTS_DATA: SmallProject[] = [
     category: "Desktop Windows",
     year: "Dez/2026",
     summary:
-      "Companheiro desktop nativo para Windows em 3D realista (Blender Cycles) a até 144 FPS, que reage à gravidade, pula em cima das janelas abertas, caça o cursor e respeita os ícones da barra de tarefas.",
+      "Companheiro desktop nativo para Windows em 3D realista (Blender Cycles) a até 144 FPS, que reage à gravidade, pula em cima das janelas abertas, caça o cursor, respeita os ícones da barra de tarefas e faz companhia enquanto você digita.",
     description:
       "Aplicativo desktop leve e autônomo desenvolvido em Python com Tkinter, Pillow e chamadas diretas às Win32 APIs, equipado com sprites 3D de um gato Maine Coon modelado e renderizado no Blender 5.3 (Cycles HIP). Inclui 34 animações principais, 46 clipes de transição contínua, física de arraste (balanço, arremesso, batida na borda e queda de pé), 8 ícones de reação em 3D, colar prateado com física gravitacional, balões suavizados, menu escuro próprio, ícone 3D na bandeja e fluidez configurável de 24 a 144 FPS. Distribuído como um único GatoMatz.exe, que roda sem instalar nada.",
     metrics: [
       { value: "~12k linhas", label: "Python + pipeline 3D" },
       { value: "80 clipes 3D", label: "34 animações + 46 transições" },
       { value: "24–144 FPS", label: "Fluidez configurável (Cycles)" },
-      { value: "69 testes", label: "2.599 linhas automatizadas" },
+      { value: "75 testes", label: "2.694 linhas automatizadas" },
     ],
     highlights: [
       "Escultura, pelagem direcional e rig articulado no Blender 5.3 (Cycles HIP) gerando 7.230 quadros únicos em pacotes WebP RGBA.",
       "Sistema contínuo de transições 3D entre posturas (sentar, levantar, deitar, virar e queda ao soltar), com 8 ícones 3D e balões suavizados.",
       "Física de arraste a 144 FPS e detecção em tempo real das janelas abertas, dos ícones e dos programas encaixados na barra de tarefas via Win32, lendo só a posição das janelas e sem roubar o foco.",
+      "Companhia ao digitar: sobe na janela em uso ou espera num canto quando taparia o texto, lendo só a posição do cursor de texto, nunca as teclas nem o conteúdo.",
     ],
     stack: [
       "Python",
