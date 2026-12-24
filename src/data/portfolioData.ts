@@ -132,8 +132,9 @@ export const PROJECTS_DATA: FlagshipProject[] = [
     description:
       "Mapa hiperlocal de preços de combustíveis e pontos de recarga elétrica para Ubatuba, Caraguatatuba, São Sebastião e Ilhabela — combinando dados oficiais da ANP, Open Charge Map e OpenStreetMap com atualização colaborativa.",
     highlights: [
-      "Banco PostGIS no Supabase validado por polígonos oficiais do IBGE, com RLS, RPCs e pipelines automatizados de ingestão.",
-      "Privacidade e segurança desde o desenho: 6 ADRs, proteção contra GPS forjado com consenso de status EV e Edge Function LGPD (delete-my-account).",
+      "Banco PostGIS em produção no Supabase validado por polígonos oficiais do IBGE, com RLS, RPCs e pipelines automatizados de ingestão (ANP, OCM e OSM).",
+      "Geocodificação auditada com prova de identidade (distinção de localização exata vs. aproximada, filtro municipal exato e validação por 23 testes SQL e 9 de ingestão).",
+      "Privacidade e segurança desde o desenho: 6 ADRs, proteção contra GPS forjado com consenso de status EV e exclusão LGPD (delete-my-account) testada ponta a ponta em produção.",
     ],
     stack: [
       "TypeScript",
