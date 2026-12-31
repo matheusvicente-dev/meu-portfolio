@@ -127,17 +127,20 @@ export const PROJECTS_DATA: FlagshipProject[] = [
     id: "project-car",
     indexLabel: "02 / FLAGSHIP",
     title: "ProjectCar",
-    statusLabel: "Em desenvolvimento · Fase 1 concluída",
+    statusLabel: "Em desenvolvimento · MVP web em construção",
     statusTone: "wip",
     description:
       "Mapa hiperlocal de preços de combustíveis e pontos de recarga elétrica para Ubatuba, Caraguatatuba, São Sebastião e Ilhabela — combinando dados oficiais da ANP, Open Charge Map e OpenStreetMap com atualização colaborativa.",
     highlights: [
+      "Site de consulta pronto, ainda não publicado: mapa e lista sincronizados, filtros instantâneos, ficha do posto com calculadora Etanol × Gasolina e abertura sem internet.",
       "Banco PostGIS em produção no Supabase validado por polígonos oficiais do IBGE, com RLS, RPCs e pipelines automatizados de ingestão (ANP, OCM e OSM).",
-      "Geocodificação auditada com prova de identidade (distinção de localização exata vs. aproximada, filtro municipal exato e validação por 23 testes SQL e 9 de ingestão).",
+      "Geocodificação auditada com prova de identidade (distinção de localização exata vs. aproximada, filtro municipal exato e validação por 23 testes SQL, 14 de ingestão e 38 do site).",
       "Privacidade e segurança desde o desenho: 6 ADRs, proteção contra GPS forjado com consenso de status EV e exclusão LGPD (delete-my-account) testada ponta a ponta em produção.",
     ],
     stack: [
+      "Next.js",
       "TypeScript",
+      "MapLibre GL",
       "PostgreSQL",
       "PostGIS",
       "Supabase",
